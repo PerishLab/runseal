@@ -437,9 +437,9 @@ dependencies = [
 
 [[package]]
 name = "ensign-client"
-version = "0.18.0"
+version = "0.18.1"
 source = "sparse+https://cargo.perish.uk/"
-checksum = "ee4de0fd7178d2d4b5344d8134ee5ff1d05bf44d33eff986e75ad75c9199c7cc"
+checksum = "eb665bae7ccdb209e0e0116ab75e069ef37b67176fc303b252d3c9fd4a4f19b5"
 dependencies = [
  "radicula-oidc",
  "serde",
@@ -948,9 +948,9 @@ checksum = "4744e383959f0db86ede514b809b1c53251889093803c05267acc7d4e7030d70"
 
 [[package]]
 name = "locus"
-version = "0.30.0"
+version = "0.31.0"
 source = "sparse+https://cargo.perish.uk/"
-checksum = "11bf716e7eee40dad4557cd01a3a649d18f78babbd1725caee55ebab8799cf70"
+checksum = "7f9487bf669e84020be47b51ef669a12c126d38b9592d43fdbde3ad999365b7f"
 dependencies = [
  "getrandom 0.3.4",
  "locus-macro",
@@ -966,9 +966,9 @@ dependencies = [
 
 [[package]]
 name = "locus-macro"
-version = "0.30.0"
+version = "0.31.0"
 source = "sparse+https://cargo.perish.uk/"
-checksum = "19ebcc84f5fec63a22e47a31319ca24736291a3c737277c7d77d9c90469d4aa0"
+checksum = "1026e943bcad484ef42fd2bb1b285e64ca1e59637e34d15a7aae9e84f7d95114"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1212,9 +1212,9 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "plumb"
-version = "0.169.0"
+version = "0.172.0"
 source = "sparse+https://cargo.perish.uk/"
-checksum = "347ffe463ba4c71f5ddc8a7100f129de8e4b871f4338153fd98424e73042ac9d"
+checksum = "5e8bb0d5fff1ebe3ce9770b317faa45b2c0eee14ac8799845255b8a253de21d7"
 dependencies = [
  "base64 0.22.1",
  "clap",
@@ -1243,9 +1243,9 @@ dependencies = [
 
 [[package]]
 name = "plumb-macro"
-version = "0.169.0"
+version = "0.172.0"
 source = "sparse+https://cargo.perish.uk/"
-checksum = "2aa26c92ed36e0863577486695b63b4d8ce0e70258d546c415ae8306abad19a4"
+checksum = "cbb29eda2af9c1875c86340c908721c5dfcbeeeeae6c80d23bacf3416227ae4d"
 dependencies = [
  "proc-macro2",
  "quote",
