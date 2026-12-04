@@ -8,7 +8,7 @@ mod pointer;
 pub mod rollup;
 mod source;
 pub mod tags;
-pub use pointer::{Annotation, Object, Pointer, Reference};
+pub use pointer::{Annotation, Pointer, Reference, Referent};
 pub use source::{Blob, Directory, File, Member};
 
 pub use commit::{Commit, Tree};

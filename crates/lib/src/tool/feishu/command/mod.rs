@@ -1,9 +1,9 @@
 use super::{Class, Client, Error, Operation, fault::input as invalid};
-mod args;
+mod grammar;
 mod message;
 use super::Actor;
-pub(super) use args::Input;
-use args::{Auth, Chats, Deed, Im, Messages, Reactions};
+pub(super) use grammar::Input;
+use grammar::{Auth, Chats, Deed, Im, Messages, Reactions};
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::BTreeMap;

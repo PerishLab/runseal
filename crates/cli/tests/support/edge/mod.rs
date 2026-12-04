@@ -100,7 +100,7 @@ fn guarded() {
     let vars = vars(&url);
     let args = words(&["token", "user", "create"]);
     let input = json!({"name": "held", "policies": []});
-    let reply = runseal::tool::cloudflare::invoke(&args, &vars, Some(input)).expect("create");
+    let reply = runseal::tool::edge::invoke(&args, &vars, Some(input)).expect("create");
     handle.join().expect("server");
     assert_eq!(reply.secret().map(|value| value.expose()), Some(generated));
     assert!(!format!("{reply:?}").contains(generated));
@@ -149,7 +149,7 @@ fn refusal() {
     .expect_err("refusal");
     handle.join().expect("server");
     let fault = error
-        .downcast_ref::<runseal::tool::cloudflare::api::Fault>()
+        .downcast_ref::<runseal::tool::edge::api::Fault>()
         .expect("cloudflare fault");
     assert_eq!(fault.status(), 403);
     assert_eq!(fault.codes(), &[9109]);

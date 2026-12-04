@@ -42,7 +42,7 @@ pub struct Definition {
     pub name: String,
     pub kind: String,
     #[serde(rename = "type")]
-    pub datatype: String,
+    pub format: String,
     pub issue: bool,
     pub project: Identity,
     pub origin: Option<Identity>,

@@ -37,12 +37,12 @@ pub struct Rollup {
     pub pull: String,
     pub repository: String,
     pub head: String,
-    pub contexts: Option<Page<Context>>,
+    pub contexts: Option<Page<Signal>>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "__typename")]
-pub enum Context {
+pub enum Signal {
     #[serde(rename = "CheckRun")]
     Run {
         id: String,
@@ -113,12 +113,12 @@ impl Client {
     }
 }
 
-fn contexts(commit: &serde_json::Value, window: &Window) -> Option<Option<Page<Context>>> {
+fn contexts(commit: &serde_json::Value, window: &Window) -> Option<Option<Page<Signal>>> {
     let rollup = commit.get("statusCheckRollup")?;
     if rollup.is_null() {
         return window.after.is_none().then_some(None);
     }
-    let contexts: Page<Context> = page::page(rollup, window)?;
+    let contexts: Page<Signal> = page::page(rollup, window)?;
     let mut seen = BTreeSet::new();
     contexts
         .rows
@@ -127,7 +127,7 @@ fn contexts(commit: &serde_json::Value, window: &Window) -> Option<Option<Page<C
         .then_some(Some(contexts))
 }
 
-impl Context {
+impl Signal {
     pub fn id(&self) -> &str {
         match self {
             Self::Run { id, .. } | Self::Status { id, .. } => id,

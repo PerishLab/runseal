@@ -95,7 +95,7 @@ impl Call {
             service: "dnspod",
             action: self.action,
             region: None,
-            params: &self.body,
+            body: &self.body,
         }
     }
 }

@@ -45,7 +45,7 @@ pub struct Reference {
     pub id: Option<String>,
     pub name: Option<String>,
     #[serde(rename = "type")]
-    pub datatype: Option<String>,
+    pub format: Option<String>,
     pub issue: Option<bool>,
 }
 

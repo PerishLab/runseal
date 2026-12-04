@@ -59,7 +59,7 @@ impl crate::tencent::Client {
                 service: "cam",
                 action: request.action(),
                 region: None,
-                params: &params,
+                body: &params,
             })
             .map_err(|error| Error::remote(Failure::capture(error, Class::Response)))?;
         record::receipt(request, identity, &body.0).map_err(|fault| Error {

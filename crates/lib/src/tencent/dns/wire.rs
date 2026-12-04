@@ -71,7 +71,7 @@ fn global() {
                 api::version(wire.service).unwrap(),
                 wire.region,
             ),
-            wire.params,
+            wire.body,
         )
         .unwrap();
     assert!(

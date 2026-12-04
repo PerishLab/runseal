@@ -1,7 +1,7 @@
 #[path = "execution/fixture.rs"]
 mod fixture;
 
-use fixture::{ENABLED, Seat, args};
+use fixture::{ENABLED, Seat, tokens};
 #[cfg(unix)]
 use serde_json::json;
 
@@ -9,7 +9,7 @@ use serde_json::json;
 fn failure() {
     let home = Seat::new();
     home.configure(ENABLED);
-    let command = args(&[":", "absent-private-program", "secret-token"]);
+    let command = tokens(&[":", "absent-private-program", "secret-token"]);
     let result = home.run(&command);
     assert!(!result.status.success());
     let events = home.facts();
@@ -30,7 +30,11 @@ fn failure() {
 fn routing() {
     let home = Seat::new();
     home.configure(ENABLED);
-    for command in [args(&["profile"]), args(&[":", "@missing"]), args(&[":"])] {
+    for command in [
+        tokens(&["profile"]),
+        tokens(&[":", "@missing"]),
+        tokens(&[":"]),
+    ] {
         home.run(&command);
     }
     assert!(home.facts().is_empty());
@@ -41,7 +45,7 @@ fn routing() {
 fn programs() {
     let home = Seat::programs();
     for program in ["gh", "concord", "plumb"] {
-        home.compare(&args(&[
+        home.compare(&tokens(&[
             ":",
             "env",
             "GODEBUG=http2client=0",
@@ -66,7 +70,7 @@ fn programs() {
 #[cfg(unix)]
 fn inherited() {
     let home = Seat::programs();
-    home.compare(&args(&[":", "gh", "api", "private-path"]));
+    home.compare(&tokens(&[":", "gh", "api", "private-path"]));
     let event = home.facts().pop().unwrap();
     assert_eq!(event["payload"], json!([[], "gh", "gh", "api"]));
     assert_eq!(event["context"]["runseal.wrapper"], "none");
@@ -82,7 +86,7 @@ fn inherited() {
 fn rewritten() {
     let home = Seat::programs();
     std::fs::write(home.path().join("runseal.toml"), "[env.vars]\nPRIVATE_MARKER = 'profile-private'\n[argv]\nenv = ['GODEBUG=http2client=0', 'gh', 'api']\n").unwrap();
-    let command = args(&[":", "env", "private-argument"]);
+    let command = tokens(&[":", "env", "private-argument"]);
     home.compare(&command);
     assert_eq!(
         home.facts()[0]["payload"],
@@ -98,7 +102,7 @@ fn rewritten() {
 #[cfg(unix)]
 fn secrets() {
     let home = Seat::programs();
-    let command = args(&[
+    let command = tokens(&[
         ":",
         "env",
         "GH_TOKEN=SECRET_TOKEN_35",
@@ -138,11 +142,11 @@ fn opaque() {
     let private = home.path().join("bin/private");
     let command = private.to_str().unwrap();
     for argv in [
-        args(&[":", "env", "-i", "gh", "--version"]),
-        args(&[":", command, "private-argument"]),
-        args(&[":", "sh", "-c", "printf shell-private"]),
-        args(&[":", "env", "env", "gh", "--version"]),
-        args(&[":", "env", "invalid-name=private", "gh"]),
+        tokens(&[":", "env", "-i", "gh", "--version"]),
+        tokens(&[":", command, "private-argument"]),
+        tokens(&[":", "sh", "-c", "printf shell-private"]),
+        tokens(&[":", "env", "env", "gh", "--version"]),
+        tokens(&[":", "env", "invalid-name=private", "gh"]),
     ] {
         home.compare(&argv);
     }
@@ -163,7 +167,7 @@ fn opaque() {
 #[cfg(unix)]
 fn budget() {
     let home = Seat::programs();
-    let mut count = args(&[":", "gh"]);
+    let mut count = tokens(&[":", "gh"]);
     count.extend((0..32).map(|_| "private-count".to_string()));
     let long = vec![":".to_string(), "gh".to_string(), "私".repeat(43)];
     for argv in [count, long] {
@@ -174,7 +178,7 @@ fn budget() {
             .iter()
             .all(|event| event["payload"] == json!([[], "other", "other", "other"]))
     );
-    let mut maximum = args(&[":", "env"]);
+    let mut maximum = tokens(&[":", "env"]);
     maximum.extend((0..30).map(|_| "GODEBUG=http2client=0".to_string()));
     maximum.push("gh".to_string());
     home.compare(&maximum);
@@ -186,7 +190,7 @@ fn budget() {
 #[cfg(unix)]
 fn isolation() {
     let home = Seat::programs();
-    let command = args(&[":", "gh", "api", "private-argument"]);
+    let command = tokens(&[":", "gh", "api", "private-argument"]);
     home.configure("[locus]\nenabled = false\n");
     let baseline = home.run(&command);
     assert!(!home.path().join("state/locus").exists());

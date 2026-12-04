@@ -28,7 +28,8 @@ pub struct Definition {
     pub kind: String,
     pub id: Option<String>,
     pub name: Option<String>,
-    pub datatype: Option<String>,
+    #[serde(rename = "datatype")]
+    pub format: Option<String>,
     pub visibility: Option<String>,
     pub options: Option<Vec<Choice>>,
 }
@@ -156,7 +157,7 @@ impl Definition {
         }
         let required = [
             self.name.as_deref(),
-            self.datatype.as_deref(),
+            self.format.as_deref(),
             self.visibility.as_deref(),
         ];
         self.id.as_deref().is_some_and(node)

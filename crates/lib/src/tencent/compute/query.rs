@@ -169,7 +169,7 @@ impl Call {
             service: self.service,
             action: self.action,
             region: self.region.as_deref(),
-            params: &self.body,
+            body: &self.body,
         }
     }
 }

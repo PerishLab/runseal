@@ -29,7 +29,7 @@ pub struct Page<T> {
 }
 
 #[derive(Deserialize)]
-struct Info {
+struct Frame {
     more: bool,
     cursor: Option<String>,
 }
@@ -50,7 +50,7 @@ pub(super) fn connection<T: DeserializeOwned>(
     let group = scope.get(name)?;
     let rows: Vec<T> = field(group, "/rows")?;
     let total: u32 = field(group, "/total")?;
-    let info: Info = field(group, "/page")?;
+    let info: Frame = field(group, "/page")?;
     let count = rows.len();
     if count > usize::from(window.size) || count as u64 > u64::from(total) {
         return None;

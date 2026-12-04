@@ -32,7 +32,7 @@ pub struct Repository {
 }
 
 #[derive(Deserialize)]
-struct Info {
+struct Frame {
     more: bool,
     cursor: Option<String>,
 }
@@ -67,7 +67,7 @@ impl Client {
 fn decode(value: &Value, window: &Window) -> Option<Result<Search, Cause>> {
     let scope = value.pointer("/data/search")?;
     let total: u32 = field(scope, "/total")?;
-    let info: Info = field(scope, "/page")?;
+    let info: Frame = field(scope, "/page")?;
     let entries = scope.get("rows")?.as_array()?;
     if entries.len() > usize::from(window.size) {
         return None;

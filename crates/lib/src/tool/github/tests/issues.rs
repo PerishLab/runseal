@@ -226,7 +226,7 @@ fn explicit() {
 
 #[test]
 fn freshness() {
-    use crate::github::acceptance::Pair;
+    use crate::github::acceptance::Markers;
 
     let repo = r#"{"id":"R_anchor","nameWithOwner":"PerishLab/runseal","issue":{"id":"I_review","number":229,"title":"Delivery","body":"Body","url":"https://github.com/PerishLab/runseal/issues/229","state":"OPEN","updated":"2026-11-23T00:00:00Z","edited":null,"repository":{"id":"R_anchor"},"list":{"total":2,"rows":[{"id":"RE_example","created":"2026-11-23T00:00:00Z"}],"page":{"more":true,"cursor":"resume"}}}}"#;
     let comment = r#"{"id":"IC_declaration","body":"Conditions","url":"https://github.com/PerishLab/runseal/issues/229#issuecomment-4","created":"2026-11-23T00:00:00Z","updated":"2026-11-23T00:00:00Z","edited":null,"issue":{"id":"I_review","repository":{"id":"R_anchor"}}}"#;
@@ -239,7 +239,7 @@ fn freshness() {
         reply("200 OK", "", &good),
         reply("200 OK", "", &wrong),
     ]);
-    let pair = Pair::new("IC_declaration", "IC_closure").unwrap();
+    let pair = Markers::new("IC_declaration", "IC_closure").unwrap();
     let window = Window::new(1, None).unwrap();
     let observed = server
         .client

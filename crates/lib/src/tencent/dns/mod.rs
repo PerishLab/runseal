@@ -1,11 +1,11 @@
+mod model;
 mod names;
 mod query;
 mod record;
-mod types;
 
 use super::{Class, Error, Failure, Outcome};
+pub use model::{Data, Domain, Entry, Fields, Kind, Receipt, Reference, Remote, Status, Zone};
 pub use query::{Operation, Request};
-pub use types::{Data, Domain, Entry, Fields, Kind, Receipt, Reference, Remote, Status, Zone};
 
 fn input() -> Failure {
     Failure::new(

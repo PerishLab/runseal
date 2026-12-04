@@ -1,17 +1,17 @@
 mod interfaces;
+mod model;
 mod names;
 mod policy;
 mod query;
 mod record;
 mod request;
 mod survey;
-mod types;
 
 pub use interfaces::{Address, Attachment, Interface, Location};
+pub use model::{Data, Entry, Error, Outcome, Receipt};
 pub use policy::{Action, Protocol, Rule, Rules};
 pub use query::{Group, Id, Operation, Page, Request, Subnet, Vpc};
 pub use survey::{Count, Survey};
-pub use types::{Data, Entry, Error, Outcome, Receipt};
 
 use super::{Class, Failure};
 

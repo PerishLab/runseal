@@ -101,7 +101,7 @@ impl Command {
         if command.is_empty() {
             bail!("profile mode requires a command or @tool");
         }
-        let argv = Args::apply(command, profile)?;
+        let argv = Rewrite::apply(command, profile)?;
         let Some(name) = argv[0].strip_prefix('@') else {
             return Ok(Self::External(argv));
         };
@@ -113,9 +113,9 @@ impl Command {
     }
 }
 
-struct Args;
+struct Rewrite;
 
-impl Args {
+impl Rewrite {
     fn apply(command: &[String], profile: &Profile) -> Result<Vec<String>> {
         let Some(injected) = profile.argv.get(&command[0]) else {
             return Ok(command.to_vec());

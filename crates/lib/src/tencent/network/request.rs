@@ -41,7 +41,7 @@ impl Call {
             service: "vpc",
             action: self.action,
             region: Some(region),
-            params: &self.body,
+            body: &self.body,
         }
     }
 
