@@ -100,7 +100,7 @@ impl Call {
             service: "tat",
             action: self.action,
             region: Some(region),
-            params: &self.body,
+            body: &self.body,
         }
     }
 }

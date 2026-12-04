@@ -27,7 +27,7 @@ pub struct Entry {
     #[serde(rename = "issue_field_id")]
     pub field: u64,
     #[serde(rename = "data_type")]
-    pub datatype: String,
+    pub format: String,
     #[serde(flatten)]
     pub rest: Map<String, Value>,
 }
@@ -58,7 +58,7 @@ impl Client {
             let mut seen = BTreeSet::new();
             for entry in entries {
                 let row = Entry::deserialize(entry).ok()?;
-                if row.field == 0 || row.datatype.is_empty() || !seen.insert(row.field) {
+                if row.field == 0 || row.format.is_empty() || !seen.insert(row.field) {
                     return None;
                 }
                 rows.push(row);

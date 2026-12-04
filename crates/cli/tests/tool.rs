@@ -1,7 +1,7 @@
 #[path = "support/alibaba.rs"]
 mod alibaba;
-#[path = "support/cloudflare/mod.rs"]
-mod cloudflare;
+#[path = "support/edge/mod.rs"]
+mod edge;
 #[path = "support/feishu.rs"]
 mod feishu;
 #[cfg(unix)]

@@ -1,6 +1,6 @@
 use super::super::{Class, Failure};
+use super::model::{Bundle, Data, Image, Instance, Page, Region, Shape};
 use super::query::{Call, Kind, Product, Window, token};
-use super::types::{Bundle, Data, Image, Instance, Page, Region, Shape};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 

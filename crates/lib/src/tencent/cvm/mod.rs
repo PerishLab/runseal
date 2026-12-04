@@ -1,19 +1,19 @@
 mod instance;
 mod key;
+mod model;
 mod names;
 mod price;
 mod record;
 mod request;
 mod spec;
-mod types;
 
 use super::{Class, Error, Failure, Outcome};
 pub use instance::{Attachment, Facts, Instance, Progress, Stage, Status};
 pub use key::{Import, Key};
+pub use model::{Data, Receipt};
 pub use price::{Price, Quota, Rate, Tier};
 pub use request::{Operation, Request};
 pub use spec::{Connection, Disk, Hardware, Placement, Spec, Storage};
-pub use types::{Data, Receipt};
 
 pub(super) fn input() -> Failure {
     Failure::new(

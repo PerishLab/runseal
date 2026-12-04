@@ -44,7 +44,7 @@ fn requests() {
         assert_eq!(native.service, "tat");
         assert_eq!(native.region, Some("na-ashburn"));
         assert_eq!(native.action, action);
-        assert_eq!(*native.params, body);
+        assert_eq!(*native.body, body);
     }
     for region in [
         "",

@@ -26,11 +26,11 @@ pub struct Pointer {
     #[serde(rename = "ref")]
     pub reference: String,
     pub url: String,
-    pub object: Object,
+    pub object: Referent,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
-pub struct Object {
+pub struct Referent {
     pub sha: String,
     #[serde(rename = "type")]
     pub kind: String,
@@ -45,7 +45,7 @@ pub struct Annotation {
     pub url: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
-    pub object: Object,
+    pub object: Referent,
 }
 
 impl Client {
@@ -152,7 +152,7 @@ impl Pointer {
     }
 }
 
-impl Object {
+impl Referent {
     fn valid(&self) -> bool {
         sha(&self.sha) && matches!(self.kind.as_str(), "tag" | "commit" | "blob" | "tree")
     }

@@ -42,7 +42,7 @@ pub use project::{
 };
 pub use pull::{
     Annotation, Blob, Branch, Closing, Commit, Compare, Directory, Edit, File, Head, Manifest,
-    Member, Merge, Object, Origin, Permission, Pointer, Principal, Proposal, Pull, Reference,
+    Member, Merge, Origin, Permission, Pointer, Principal, Proposal, Pull, Reference, Referent,
     Revision, Search, Squash, State, Tree,
 };
 pub use pull::{lifecycle, lineage, rollup, tags};

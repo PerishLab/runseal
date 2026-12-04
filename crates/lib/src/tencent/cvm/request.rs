@@ -136,7 +136,7 @@ impl Call {
             service: "cvm",
             action: self.action,
             region: Some(region),
-            params: &self.body,
+            body: &self.body,
         }
     }
 }

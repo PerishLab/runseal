@@ -123,7 +123,7 @@ fn writes() {
     for (args, expected, input) in cases {
         let (url, handle) = request(expected);
         let body = input.map(|value| serde_json::from_str(value).expect("fixture body"));
-        runseal::tool::cloudflare::invoke(&words(args), &vars(&url), body).expect("operation");
+        runseal::tool::edge::invoke(&words(args), &vars(&url), body).expect("operation");
         assert!(handle.join().expect("server"));
     }
 }
@@ -180,7 +180,7 @@ fn check(case: Case) {
     let input = case
         .body
         .map(|body| serde_json::from_str(body).expect("fixture body"));
-    runseal::tool::cloudflare::invoke(&words(case.args), &vars(&url), input).expect("operation");
+    runseal::tool::edge::invoke(&words(case.args), &vars(&url), input).expect("operation");
     let seen = handle.join().expect("server");
     let expected = format!("{} {} ", case.method, case.route);
     assert!(seen[0].starts_with(&expected), "{}", seen[0]);

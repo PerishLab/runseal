@@ -23,7 +23,7 @@ pub(super) struct Request<'a> {
     pub service: &'a str,
     pub action: &'a str,
     pub region: Option<&'a str>,
-    pub params: &'a Value,
+    pub body: &'a Value,
 }
 
 pub(super) struct Operation<'a> {
@@ -105,12 +105,12 @@ impl<'a> Client<'a> {
         Self { credential, agent }
     }
 
-    pub fn send(&self, service: &str, action: &str, params: &Value) -> Result<Body> {
+    pub fn send(&self, service: &str, action: &str, body: &Value) -> Result<Body> {
         self.invoke(Request {
             service,
             action,
             region: Some("ap-guangzhou"),
-            params,
+            body,
         })
     }
 
@@ -120,7 +120,7 @@ impl<'a> Client<'a> {
         self.request(
             (&format!("https://{host}"), &host),
             Operation::new(request.action, version, request.region),
-            request.params,
+            request.body,
         )
     }
 

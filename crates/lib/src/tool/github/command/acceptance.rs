@@ -1,5 +1,5 @@
 use super::delivery::encode;
-use crate::github::{Client, Error, Target, Window, acceptance::Pair};
+use crate::github::{Client, Error, Target, Window, acceptance::Markers};
 use clap::{Args, Subcommand};
 use serde_json::Value;
 
@@ -58,7 +58,7 @@ impl Acceptance {
                 closure,
             } => {
                 let (target, window) = scope.locate()?;
-                let pair = Pair::new(&declaration, &closure)?;
+                let pair = Markers::new(&declaration, &closure)?;
                 encode(client.freshness(&target, &window, &pair)?)
             }
         }

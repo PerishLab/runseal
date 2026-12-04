@@ -5,7 +5,7 @@ use anyhow::{Result, bail};
 use serde_json::Value;
 use zeroize::Zeroize;
 
-pub mod cloudflare;
+pub mod edge;
 pub mod feishu;
 pub mod github;
 pub use crate::tencent;
@@ -81,7 +81,7 @@ impl Reply {
 
 pub fn call(name: &str, argv: &[String], vars: &BTreeMap<String, String>) -> Result<Reply> {
     match name {
-        "cloudflare" => cloudflare::call(argv, vars),
+        "cloudflare" => edge::call(argv, vars),
         "tencent" => tencent::call(argv, vars),
         "alibaba" => crate::alibaba::call(argv, vars),
         "feishu" => crate::feishu::call(argv, vars),
@@ -92,7 +92,7 @@ pub fn call(name: &str, argv: &[String], vars: &BTreeMap<String, String>) -> Res
 
 pub fn run(name: &str, argv: &[String], vars: &BTreeMap<String, String>) -> Result<()> {
     match name {
-        "cloudflare" => cloudflare::run(argv, vars),
+        "cloudflare" => edge::run(argv, vars),
         "tencent" => tencent::run(argv, vars),
         "alibaba" => crate::alibaba::run(argv, vars),
         "feishu" => crate::feishu::run(argv, vars),

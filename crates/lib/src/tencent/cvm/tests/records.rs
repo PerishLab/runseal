@@ -119,8 +119,11 @@ fn pricing() {
         panic!("quote");
     };
     assert_eq!(price.instance.discounted, Some(0.1));
-    assert_eq!(price.instance.second.as_ref().unwrap().price, Some(0.15));
-    assert_eq!(price.instance.third.as_ref().unwrap().price, Some(0.12));
+    assert_eq!(
+        price.instance.intermediate.as_ref().unwrap().price,
+        Some(0.15)
+    );
+    assert_eq!(price.instance.sustained.as_ref().unwrap().price, Some(0.12));
     assert!(price.currency.is_none());
     let mut unknown = value.clone();
     unknown["Price"]["InstancePrice"]["ChargeUnit"] = json!("MONTH");

@@ -1,5 +1,5 @@
+mod model;
 mod record;
-mod types;
 
 use super::{
     Data, Page as Window, input,
@@ -7,9 +7,9 @@ use super::{
     request::{Call, Kind},
 };
 use crate::tencent::{Class, Failure, Page};
+pub use model::{Address, Attachment, Interface, Location};
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
-pub use types::{Address, Attachment, Interface, Location};
 
 pub(super) fn call(instance: &str, page: Window) -> Result<Call, Failure> {
     Names::id(instance, "ins-")?;

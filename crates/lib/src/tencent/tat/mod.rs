@@ -6,13 +6,13 @@ pub use execution::{
     Dispatch, Document, Execution, Interval, Kind, Origin, Query, Stage, Target, Task, Timeline,
 };
 pub use script::Script;
+mod model;
 mod record;
 mod request;
-mod types;
 
 use super::{Class, Error, Failure, Outcome};
+pub use model::{Agent, Availability, Data, Environment, Feature, Receipt, Region, Status};
 pub use request::{Operation, Request};
-pub use types::{Agent, Availability, Data, Environment, Feature, Receipt, Region, Status};
 
 fn input() -> Failure {
     Failure::new(

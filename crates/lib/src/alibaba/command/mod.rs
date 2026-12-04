@@ -1,10 +1,10 @@
-mod args;
+mod grammar;
 
 use super::{Auth, Client};
 use crate::tool::Reply;
 use anyhow::{Result, bail};
-use args::{Deed, Input};
 use clap::Parser;
+use grammar::{Deed, Input};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
@@ -44,18 +44,18 @@ fn execute(input: Input, vars: &BTreeMap<String, String>) -> Result<Value> {
     if let Deed::Auth(deed) = input.deed {
         let held = Auth::new(&path)?;
         return match deed {
-            args::Auth::Federate { binding, home } => {
+            grammar::Auth::Federate { binding, home } => {
                 let binding = binding.or_else(|| vars.get("ALIBABA_CLOUD_FEDERATION_FILE").map(Into::into)).ok_or_else(|| anyhow::anyhow!("Federate requires --binding-file or profile ALIBABA_CLOUD_FEDERATION_FILE"))?;
                 let home = home.or_else(|| vars.get("ENSIGN_HOME").map(Into::into)).ok_or_else(|| anyhow::anyhow!("Federate requires --ensign-home or profile ENSIGN_HOME"))?;
-                held.federate(&home,&bindingfile(&binding)?)
+                held.federate(&home,&load(&binding)?)
             },
-            args::Auth::Begin => held.begin(),
-            args::Auth::Complete { response } => held.complete(&response),
-            args::Auth::Refresh => held.refresh(),
-            args::Auth::Renew => held.renew(),
-            args::Auth::Recover => held.recover(),
-            args::Auth::Status => held.status(),
-            args::Auth::Logout => held.logout(),
+            grammar::Auth::Begin => held.begin(),
+            grammar::Auth::Complete { response } => held.complete(&response),
+            grammar::Auth::Refresh => held.refresh(),
+            grammar::Auth::Renew => held.renew(),
+            grammar::Auth::Recover => held.recover(),
+            grammar::Auth::Status => held.status(),
+            grammar::Auth::Logout => held.logout(),
         }
         .map_err(Into::into);
     }
@@ -91,7 +91,7 @@ fn execute(input: Input, vars: &BTreeMap<String, String>) -> Result<Value> {
     serde_json::to_value(identity).map_err(Into::into)
 }
 
-fn bindingfile(path: &std::path::Path) -> Result<super::Binding> {
+fn load(path: &std::path::Path) -> Result<super::Binding> {
     use std::io::Read;
     let mut bytes = Vec::new();
     std::fs::File::open(path)?

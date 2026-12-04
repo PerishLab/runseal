@@ -1,10 +1,10 @@
 mod model;
+mod policy;
 mod record;
 mod retirement;
-mod types;
 
+pub use policy::{Data, Entity, Page, Receipt, Relation};
 pub use retirement::Request;
-pub use types::{Data, Entity, Page, Receipt, Relation};
 
 use super::super::secret;
 use super::{Cam, Key, Policy, User, dns::positive};

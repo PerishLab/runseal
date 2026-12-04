@@ -107,7 +107,7 @@ fn upstream() {
 }
 
 #[test]
-fn claimsrefused() {
+fn rejected() {
     for key in ["issuer", "subject", "audience", "kind", "expired", "future"] {
         let mut claims = claims();
         match key {

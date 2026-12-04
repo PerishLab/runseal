@@ -54,12 +54,12 @@ pub struct Origin {
 }
 
 #[derive(Debug)]
-pub struct Pair {
+pub struct Markers {
     declaration: String,
     closure: String,
 }
 
-impl Pair {
+impl Markers {
     pub fn new(declaration: &str, closure: &str) -> Result<Self, Error> {
         if !node(declaration) || !node(closure) || declaration == closure {
             return Err(Error::local(Cause::Input));
@@ -113,7 +113,7 @@ impl Client {
         &self,
         target: &Target,
         window: &Window,
-        pair: &Pair,
+        pair: &Markers,
     ) -> Result<Receipt<Freshness>, Error> {
         let query = format!(
             "query RunsealFreshness($owner:String!,$name:String!,$number:Int!,$size:Int!,$after:String,$declaration:ID!,$closure:ID!) {{ {} declaration:node(id:$declaration) {{ ... on IssueComment {{ {COMMENT} }} }} closure:node(id:$closure) {{ ... on IssueComment {{ {COMMENT} }} }} }}",

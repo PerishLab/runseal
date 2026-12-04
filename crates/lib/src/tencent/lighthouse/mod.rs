@@ -1,19 +1,19 @@
 pub mod firewall;
 mod instance;
 mod key;
+mod model;
 mod mutation;
 mod names;
 mod record;
 mod request;
-mod types;
 
 pub use super::Window;
 use super::{Class, Error, Failure, Lookup, Outcome};
 pub use instance::{Addresses, Instance, Login, Progress};
 pub use key::{Association, Key};
+pub use model::{Data, Extension, Label, Opaque, Page, Platform, Receipt, Schema, Shape, Stage};
 pub use mutation::{Binding, Import, Imported};
 pub use request::{Operation, Request};
-pub use types::{Data, Extension, Label, Opaque, Page, Platform, Receipt, Schema, Shape, Stage};
 
 pub(in crate::tencent) fn input() -> Failure {
     Failure::new(

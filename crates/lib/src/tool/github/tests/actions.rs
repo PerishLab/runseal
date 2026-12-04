@@ -194,7 +194,7 @@ fn workflow() {
 
 #[test]
 fn rollup() {
-    use crate::github::{Target, Window, rollup::Context};
+    use crate::github::{Target, Window, rollup::Signal};
     let first = r#"{"data":{"repository":{
         "id":"R_fixture","nameWithOwner":"PerishLab/runseal",
         "pullRequest":{"id":"PR_fixture","number":12,"head":"HEAD","commits":{"nodes":[{"commit":{
@@ -225,7 +225,7 @@ fn rollup() {
     let first = server.client.rollup(&target, HEAD, &window).unwrap().value;
     let page = first.contexts.unwrap();
     assert_eq!(page.next.as_deref(), Some("next"));
-    assert!(matches!(&page.rows[0], Context::Run { name, .. } if name == "Guard"));
+    assert!(matches!(&page.rows[0], Signal::Run { name, .. } if name == "Guard"));
     let continued = Window::new(1, page.next.as_deref()).unwrap();
     assert_eq!(
         server

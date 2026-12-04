@@ -13,8 +13,10 @@ pub struct Rate {
     pub unit: String,
     pub price: f64,
     pub discounted: Option<f64>,
-    pub second: Option<Tier>,
-    pub third: Option<Tier>,
+    #[serde(rename = "second")]
+    pub intermediate: Option<Tier>,
+    #[serde(rename = "third")]
+    pub sustained: Option<Tier>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -66,8 +68,8 @@ impl Record<'_> {
             unit: observed,
             price: self.amount("UnitPrice")?.ok_or_else(response)?,
             discounted: self.amount("UnitPriceDiscount")?,
-            second: self.tier(("UnitPriceSecondStep", "UnitPriceDiscountSecondStep"))?,
-            third: self.tier(("UnitPriceThirdStep", "UnitPriceDiscountThirdStep"))?,
+            intermediate: self.tier(("UnitPriceSecondStep", "UnitPriceDiscountSecondStep"))?,
+            sustained: self.tier(("UnitPriceThirdStep", "UnitPriceDiscountThirdStep"))?,
         })
     }
 
